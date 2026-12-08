@@ -489,15 +489,18 @@ starts automatically when your request matches it, or explicitly with
 
 ## Agents
 
-Three review agents check Gameface work in the real Player. **They are
-built on the Gameface MCP server and need it:** without it they stop and say
-so.
+Four review agents check Gameface work. They report problems and never edit
+files. **`qa-runner`, `gameface-reviewer` and `perf-verifier` are built on the
+Gameface MCP server and need it:** without it they stop and say so.
+`security-reviewer` only reads code, and uses the server's docs search when
+it's there.
 
 | Agent | What it does |
 |---|---|
 | `qa-runner` | Runs the view in the Player and checks behaviour and layout against a spec's done-criteria, or against what you ask: screenshots, layout assertions, interactions, console errors. |
 | `gameface-reviewer` | Reviews the code against Gameface's engine constraints and the spec (or your request), then hands suspected performance issues to `perf-verifier`. |
 | `perf-verifier` | Measures those performance issues in the Player. Started by `gameface-reviewer`, not by you. |
+| `security-reviewer` | Reviews UI code and its C++ host integration for security issues specific to Gameface: HTML/script injection (`<script>` in `innerHTML` runs), engine-bridge handlers callable by any script, unrestricted navigation and requests, path traversal in the resource handler, secrets and data in the client, client-side trust, fake dialogs and clickjacking, inputs that crash or freeze the game, and debugger or dependency risks in shipping builds. |
 
 They're the preferred way to validate Gameface UI work: they start with no
 context, so they judge the result, not the reasoning behind it. The
@@ -505,7 +508,10 @@ context, so they judge the result, not the reasoning behind it. The
 step: `qa-runner` first, then `gameface-reviewer`, then a fix and re-check
 round. Without them it runs the checks itself. You can also call them
 directly, with or without a spec, e.g. "use gameface-reviewer to review
-`src/Hud.tsx`" or "use qa-runner to check that the shop's tabs switch".
+`src/Hud.tsx`", "use qa-runner to check that the shop's tabs switch" or
+"use security-reviewer to audit `src/chat/` and `host/ResourceHandler.cpp`".
+The Conductor doesn't call `security-reviewer`; ask for it when you want a
+security pass.
 
 To install them, copy your client's folder from this repo into the same
 place in your project, then start a new session:

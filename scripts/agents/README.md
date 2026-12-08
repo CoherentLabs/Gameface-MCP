@@ -41,6 +41,9 @@ never the author's reasoning:
 3. The conductor fixes the findings and dispatches fresh agents with a
    `Re-check:` line, for at most 2 rounds.
 
+`security-reviewer` isn't part of this workflow. It's called directly, reads
+code only and doesn't use the Player, so it can run alongside the others.
+
 Gemini subagents can't spawn other agents. There, `gameface-reviewer` returns
 its performance hypotheses, and the caller passes them to `perf-verifier`.
 
