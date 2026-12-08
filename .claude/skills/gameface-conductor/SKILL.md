@@ -28,8 +28,10 @@ stage done only when it's actually done - Stage 3 specifically is only done
 once the user has explicitly accepted the spec, in this conversation, not
 once a draft has merely been written. **Do not start Stage 4 (or write any
 code) until Stage 3 is marked done.** This is a hard precondition, not a
-suggestion: if you find yourself about to edit or create a file and Stage 3
-is still pending, stop and go back to it first.
+suggestion: if you find yourself about to edit or create any file other
+than the spec and Stage 3 is still pending, stop and go back to it first.
+Saving the spec file, or appending done-criteria to a spec the user
+provided, is part of Stage 3 and is allowed before sign-off.
 
 ## If the user provided a spec
 

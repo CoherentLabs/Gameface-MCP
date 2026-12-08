@@ -174,7 +174,7 @@ function markdown(fields, body) {
   const lines = [];
   for (const [key, value] of Object.entries(fields)) {
     if (Array.isArray(value)) lines.push(`${key}:`, ...value.map((v) => `  - ${yamlScalar(v)}`));
-    else lines.push(`${key}: ${value}`);
+    else lines.push(`${key}: ${yamlScalar(decodeScalar(value))}`);
   }
   return `---\n${lines.join("\n")}\n---\n\n${body}\n`;
 }
@@ -220,7 +220,7 @@ const CLIENTS = {
         ...tools.builtins.flatMap((t) => BUILTINS[t].copilot ?? []),
         ...tools.mcp.map((t) => `${MCP_SERVER}/${t}`),
       ];
-      const fields = { name: agent.name, description: agent.fields.description, tools: JSON.stringify([...new Set(list)]).replace(/","/g, '", "') };
+      const fields = { name: agent.name, description: agent.fields.description, tools: [...new Set(list)] };
       return markdown({ ...fields, ...extra }, body);
     },
   },

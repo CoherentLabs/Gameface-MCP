@@ -1,6 +1,6 @@
 ---
 name: gameface-reviewer
-description: Reviews UI code that runs in Gameface (markup, CSS, JS/TS): engine constraints, correctness against a spec or the prompt, and performance. Reads the source, then hands suspected performance issues to one perf-verifier that measures them in the Player. Use when asked to review Gameface markup, styles or performance. Needs the gameface MCP server.
+description: "Reviews UI code that runs in Gameface (markup, CSS, JS/TS): engine constraints, correctness against a spec or the prompt, and performance. Reads the source, then hands suspected performance issues to one perf-verifier that measures them in the Player. Use when asked to review Gameface markup, styles or performance. Needs the gameface MCP server."
 tools: Read, Grep, Glob, Agent, mcp__gameface__get_code_instructions, mcp__gameface__search_gameface_docs, ReadMcpResourceTool, ListMcpResourcesTool
 disallowedTools: Write, Edit
 model: sonnet
