@@ -170,10 +170,16 @@ function tomlValue(raw) {
   return /^(true|false|-?\d+(\.\d+)?)$/.test(raw) ? raw : JSON.stringify(decodeScalar(raw));
 }
 
+/** Marks a list to render in YAML flow style (`["a", "b"]`) instead of as a block list. */
+function flowList(items) {
+  return { flow: items };
+}
+
 function markdown(fields, body) {
   const lines = [];
   for (const [key, value] of Object.entries(fields)) {
     if (Array.isArray(value)) lines.push(`${key}:`, ...value.map((v) => `  - ${yamlScalar(v)}`));
+    else if (value?.flow) lines.push(`${key}: [${value.flow.map((v) => JSON.stringify(v)).join(", ")}]`);
     else lines.push(`${key}: ${yamlScalar(decodeScalar(value))}`);
   }
   return `---\n${lines.join("\n")}\n---\n\n${body}\n`;
@@ -220,7 +226,7 @@ const CLIENTS = {
         ...tools.builtins.flatMap((t) => BUILTINS[t].copilot ?? []),
         ...tools.mcp.map((t) => `${MCP_SERVER}/${t}`),
       ];
-      const fields = { name: agent.name, description: agent.fields.description, tools: [...new Set(list)] };
+      const fields = { name: agent.name, description: agent.fields.description, tools: flowList([...new Set(list)]) };
       return markdown({ ...fields, ...extra }, body);
     },
   },

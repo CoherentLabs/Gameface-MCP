@@ -1,24 +1,7 @@
 ---
 name: perf-verifier
 description: Measures suspected performance issues in a Gameface view running in the Player and returns a compact verdict per hypothesis. Spawned by gameface-reviewer (or, where subagents can't spawn agents, by its caller) with a batch of hypotheses; not meant to be used directly. Needs the gameface MCP server.
-tools:
-  - read
-  - search
-  - gameface/search_gameface_docs
-  - gameface/gameface_get_status
-  - gameface/connect_browser
-  - gameface/navigate
-  - gameface/interact_element
-  - gameface/eval_js
-  - gameface/get_dom_tree
-  - gameface/search_dom
-  - gameface/get_computed_styles
-  - gameface/perf_lint
-  - gameface/perf_measure
-  - gameface/perf_profile
-  - gameface/perf_trace
-  - gameface/check_memory
-  - gameface/get_image_cache_stats
+tools: ["read", "search", "gameface/search_gameface_docs", "gameface/gameface_get_status", "gameface/connect_browser", "gameface/navigate", "gameface/interact_element", "gameface/eval_js", "gameface/get_dom_tree", "gameface/search_dom", "gameface/get_computed_styles", "gameface/perf_lint", "gameface/perf_measure", "gameface/perf_profile", "gameface/perf_trace", "gameface/check_memory", "gameface/get_image_cache_stats"]
 user-invocable: false
 ---
 
