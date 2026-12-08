@@ -14,6 +14,8 @@ tools:
   - mcp_gameface_get_dom_tree
   - mcp_gameface_get_computed_styles
   - mcp_gameface_interact_element
+  - mcp_gameface_press_key
+  - mcp_gameface_gamepad_input
   - mcp_gameface_take_screenshot
   - mcp_gameface_search_dom
   - mcp_gameface_navigate

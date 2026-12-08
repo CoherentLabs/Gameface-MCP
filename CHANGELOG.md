@@ -4,6 +4,21 @@ All notable changes to the Gameface MCP server are recorded here. The format
 follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- `security-reviewer` agent for Claude Code, GitHub Copilot, Cursor, Codex and
+  Gemini CLI. It reviews Gameface UI code and its C++ host integration for
+  security issues and reports them without editing files. It reads code only,
+  so it works without the Gameface MCP server and uses its docs search when
+  connected.
+
+### Fixed
+
+- The generated `qa-runner` files for GitHub Copilot and Gemini CLI were
+  missing `press_key` and `gamepad_input`; they're rebuilt from `agents/`.
+
 ## [1.6.1] - 2026-11-03
 
 ### Changed
