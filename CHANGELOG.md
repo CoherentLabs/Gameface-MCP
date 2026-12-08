@@ -18,6 +18,14 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 - The generated `qa-runner` files for GitHub Copilot and Gemini CLI were
   missing `press_key` and `gamepad_input`; they're rebuilt from `agents/`.
+- `gameface-reviewer`'s frontmatter is valid YAML again: its description
+  contains `: ` and was written unquoted. The agent build script now quotes
+  every frontmatter value that needs it, in every generated copy.
+- `qa-runner` now navigates to the view URL it's given before testing,
+  instead of testing whatever page the Player happened to be showing.
+- The `gameface-conductor` skill no longer forbids saving the spec file
+  before sign-off while also asking for it; the no-files rule now covers only
+  files other than the spec.
 
 ## [1.6.1] - 2026-11-03
 

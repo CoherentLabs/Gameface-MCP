@@ -43,14 +43,15 @@ If the gameface MCP tools (`gameface_get_status`, `take_screenshot`, ...) aren't
 ## Input
 Take from the prompt:
 - **Criteria:** the spec's done-criteria (a file path or inline text). If there's no spec, use what the prompt asks you to check, and number those as your criteria. If the prompt has a `Re-check:` line, test only the criteria it names.
-- **View:** the view URL and the Player's debug port. With no URL, test the page already loaded in the Player.
+- **View:** the view URL and the Player's debug port. A given URL is always loaded before testing (see Setup). With no URL, test the page already loaded in the Player.
 - **Changed files**, if given, to know which parts of the view to focus on.
 
 Judge only what the running view does. If the prompt explains how something was implemented, don't take that as evidence that it works.
 
 ## Setup
 1. Call `gameface_get_status`. If not connected, try `connect_browser` first: a Player may already be running. Only if that fails and you have a view URL, call `launch_browser` with `url` set to it. If the launch fails because no Player path is configured, stop and report it under "Blocked". Never guess a Player path.
-2. If the view doesn't load, report it under "Blocked". Never start, stop or restart the dev server or the Player: losing the dev server drops the Player's page and only a Player restart recovers it.
+2. If you were given a view URL, `navigate` to it before testing, so you start from that view in a fresh state, even if the Player already seems to show it. Being connected doesn't mean the Player is on the right page, route or state.
+3. If the view doesn't load, report it under "Blocked". Never start, stop or restart the dev server or the Player: losing the dev server drops the Player's page and only a Player restart recovers it.
 
 ## Testing
 - Check `get_console_logs` for errors and warnings first.
